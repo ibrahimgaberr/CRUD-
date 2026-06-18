@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        
+        <header class="dashboard-header">
+            <div class="header-main">
+                <h1 class="header-title">Product Management Dashboard</h1>
+                <p class="header-subtitle">A vanilla JavaScript demo for learning DOM manipulation and array methods</p>
+            </div>
+            <button class="theme-toggle-btn" aria-label="Toggle Theme">
+                <span class="theme-icon">👑</span>
+            </button>
+        </header>
+
+        <section class="stats-container" aria-label="Overview Statistics">
+            <div class="stat-card">
+                <h2 class="stat-label">TOTAL PRODUCTS</h2>
+                <p id="totalNumberOfProducts" class="stat-value"></p>
+            </div>
+            <div class="stat-card">
+                <h2 class="stat-label">TOTAL INVENTORY VALUE</h2>
+                <p id="totalInventoryValue" class="stat-value"></p>
+            </div>
+            <div class="stat-card">
+                <h2 class="stat-label">MOST EXPENSIVE PRODUCT</h2>
+                <p id="mostExpensiveProduct" class="stat-value stat-value--text"></p>
+            </div>
+        </section>
+
+        <main class="content-card">
+            <h2 class="card-title">Add Product</h2>
+            <form class="product-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="product-title">Title <span class="required-asterisk">*</span></label>
+                        <input type="text" id="product-title" placeholder="e.g. Wireless Mouse" required>
+                        <span class="error-message" id="title-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product-price">Price <span class="required-asterisk">*</span></label>
+                        <input type="number" id="product-price" step="0.01" placeholder="0.00" required>
+                        <span class="error-message" id="price-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product-category">Category <span class="required-asterisk">*</span></label>
+                        <select id="product-category" required>
+                            <option value="" disabled selected hidden>Select a category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="clothes">Clothes</option>
+                            <option value="books">Books</option>
+                        </select>
+                        <span class="error-message" id="category-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product-stock">Stock <span class="required-asterisk">*</span></label>
+                        <input type="number" id="product-stock" placeholder="0" required>
+                        <span class="error-message" id="stock-error"></span>
+                    </div>
+                </div>
+                
+                <button type="button" id="add-product-btn" class="btn-submit" disabled>Add Product</button>
+                <button type="button" id="update-product-btn" class="btn-submit update-hidden" disabled>Update Product</button>
+                <button type="button" id="cancel-product-btn" class="btn-submit cancel-hidden">Cancel</button>
+            </form>
+        </main>
+
+        <section class="content-card filters-container" aria-label="Filters and Sorting">
+            <div class="filters-grid">
+                <div class="form-group">
+                    <label for="search-title">Search by Title</label>
+                    <input type="text" id="search-title" placeholder="Search products...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="filter-category">Filter by Category</label>
+                    <select id="filter-category">
+                        <option value="all">All</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="clothes">Clothes</option>
+                        <option value="books">Books</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sort-by">Sort By</label>
+                    <select id="sort-by">
+                        <option value="default">Default</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-card table-container" aria-label="Products List">
+            <h2 class="card-title">Products</h2>
+            <div class="table-scroller">
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>TITLE</th>
+                            <th>PRICE</th>
+                            <th>CATEGORY</th>
+                            <th>STOCK</th>
+                            <th>CREATED AT</th>
+                            <th class="text-center">ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="product-list">
+                        <!-- Product rows will be dynamically inserted here -->
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+<script src="js/main.js"></script>
+</body>
+</html>
